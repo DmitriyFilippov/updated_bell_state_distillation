@@ -79,7 +79,7 @@ totalpzerror = 0
 totalpid = 0
 
 for counter in range(22):
-    pout, perror, pxerror, pyerror, pzerror, pid, p = z_repetition_simulation(counter)
+    pout, perror, pxerror, pyerror, pzerror, pid, p = x_repetition_simulation(counter)
 
     totalpreject += (1-pout) * p
     totalperror += perror * p

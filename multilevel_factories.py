@@ -1,22 +1,72 @@
 from Factory import *
+from factory_reader import *
+from base_factories import *
+import csv
+
+hw = Hardware(1e-4, 1e-2, 1e-6, 50e-9, GateSurfaceCode())
+max_depth = 9
+max_distance = 35
+min_error = 1e-30
+
+entanglement_boosting_file = f"dump/entanglement_boosting-{hw.phys_e}-{hw.bell_e}-v2.csv"
 
 
-hw = Hardware(1e-4, 1e-2, 1e-6, 50e-9, GateSurfaceCode)
+def prune_and_add(bulk: list[Factory_Schedule], list: list[Factory_Schedule]):
+    pruned_bulk = []
+    pruned_list = []
+    for factory in bulk:
+        exists_better = False
+        for another_factory in list + bulk:
+            if another_factory.name == factory.name:
+                continue 
+            if another_factory.minperror <= factory.minperror and \
+                another_factory.perror <= factory.perror and \
+                another_factory.storage_qubits <= factory.storage_qubits and \
+                another_factory.factory_spacetime <= factory.factory_spacetime and \
+                another_factory.production_rate_per_operation >= factory.production_rate_per_operation :
+                exists_better = True
+        if not exists_better:
+            pruned_bulk.append(factory)
 
-def prune(factories: list[Factory], pruning_factor, min_error):
-    pruned_factories: list[Factory] = []
-    for factory in factories:
-        flag = False
-        for another_factory in factories:
-            if (another_factory.spacetime * pruning_factor < factory.spacetime 
-                    and ((another_factory.pxerror * pruning_factor < factory.pxerror) or (another_factory.pxerror < min_error))
-                    and ((another_factory.pyerror * pruning_factor < factory.pyerror) or (another_factory.pyerror < min_error))
-                    and ((another_factory.pzerror * pruning_factor < factory.pzerror) or (another_factory.pzerror < min_error))
-                    and another_factory.inputs <= factory.inputs
-                    and another_factory.name != factory.name): 
-                flag = True 
-        if not flag:
-            pruned_factories.append(factory)
+    for factory in list:
+        exists_better = False
+        for another_factory in list + bulk:
+            if another_factory.name == factory.name:
+                continue 
+            if another_factory.minperror <= factory.minperror and \
+                another_factory.perror <= factory.perror and \
+                another_factory.storage_qubits <= factory.storage_qubits and \
+                another_factory.factory_spacetime <= factory.factory_spacetime and \
+                another_factory.production_rate_per_operation >= factory.production_rate_per_operation :
+                exists_better = True
+        if not exists_better:
+            pruned_bulk.append(factory)
+            pruned_list.append(factory)
+    return pruned_bulk, pruned_list
 
-    return pruned_factories
 
+
+
+entanglement_boosting = read_entanglement_boosting(entanglement_boosting_file, hw)
+
+factories = entanglement_boosting
+previous_layer = entanglement_boosting
+
+
+
+for layer in range(max_depth):
+    next_layer = []
+    print(len(previous_layer))
+    for previous_factory in previous_layer:
+        if previous_factory.perror < min_error:
+            continue
+        for base_factory in base_factories:
+            minperror = 1
+            for d in range(previous_factory.output_distance, max_distance, 2):
+                factory = add_factory(previous_factory, hw, d, base_factory)
+                if minperror / factory.minperror > 1.01:
+                    minperror = factory.minperror
+                else:
+                    break 
+                next_layer.append(factory)
+    (factories, previous_layer) = prune_and_add(factories, next_layer)

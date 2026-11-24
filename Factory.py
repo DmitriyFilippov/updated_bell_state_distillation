@@ -12,6 +12,9 @@ class ECC:
 
     def min_distance(self, operation_error_budget: mpmath.mpf, phys_e: mpmath.mpf) -> int:
         return 0
+
+    def get_idling_errors(self, dist: int, phys_e: mpmath.mpf, duration_in_operations: int)-> mpmath.mpf:
+        return self.logical_error_rate(dist, phys_e) * duration_in_operations / self.time_steps_per_error_cycle(dist)
     
 class GateSurfaceCode(ECC):
 
@@ -75,27 +78,33 @@ class Hardware:
         self.phys_e = phys_e
         self.bell_e = bell_e
         self.op_time_in_seconds = op_time_in_seconds
-        self.bell_time = bell_time_in_seconds / op_time_in_seconds
+        self.bell_time_in_second = bell_time_in_seconds
+        self.bell_time_in_ops = bell_time_in_seconds / op_time_in_seconds
         self.ecc = ecc
+        self.bell_rate_per_second = 1 / self.bell_time_in_second
+        self.bell_rate_per_op = 1 / self.bell_time_in_ops
 
-    def get_bell_rate(self, logical_time_step):
+    def get_logical_bell_rate(self, logical_time_step):
         """
         Returns the number of bell states produced per logical time step
         """
         return logical_time_step / self.bell_time
 
-class Factory:
-    def __init__(self, name, pout: mpmath.mpf, pxerror: mpmath.mpf, pyerror: mpmath.mpf, pzerror: mpmath.mpf, duration, qubits, inputs, outputs=1):
+
+class Factory_Schedule:
+    def __init__(self, name, pxerror: mpmath.mpf, pyerror: mpmath.mpf, pzerror: mpmath.mpf, output_distance,
+                  production_rate_per_operation, storage_qubits, max_factory_qubits, factory_spacetime, outputs):
         self.name = name 
-        self.pout = pout
         self.pxerror = pxerror
         self.pyerror = pyerror
         self.pzerror = pzerror
-        self.perror = pxerror + pyerror + pzerror
-        self.duration = math.ceil(duration)
-        self.qubits = math.ceil(qubits)
-        self.spacetime = duration*qubits
-        self.inputs = math.ceil(inputs)
+        self.output_distance = output_distance
+        self.production_rate_per_operation = production_rate_per_operation
+        self.storage_qubits = storage_qubits 
+        self.max_factory_qubits = max_factory_qubits
+        self.factory_spacetime = factory_spacetime
         self.outputs = outputs
-        self.production_rate = math.ceil(duration / (outputs))
+
+        self.perror = pxerror + pzerror + pyerror
+        self.minperror = min(pxerror, pyerror, pzerror)
 
