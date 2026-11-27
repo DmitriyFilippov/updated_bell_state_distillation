@@ -39,39 +39,58 @@ def apply_iceberg_z_mqpm_errors(state, n, p, count, target):
 
     return state, p
 
-def iceberg_simulation(count, n):
+def iceberg_4_clifford_error_simulation(count):
     p=0
+    n=4
 
     state = kron(*[id for _ in range(n-2)], zerovector.T, plusvector.T)
     (state, p) = apply_storage_errors(state, n, p, 1/3, 1/3, 1/3, count, 0) # pyright: ignore[reportGeneralTypeIssues]
+
+
+    (op,p) = faulty_mqpm(n, "X"*n, 0, p, 7, count, 12)
+    state = np.matmul(op, state) * np.sqrt(2)
+    (state, p) = apply_mqpm_error(state, 4, p, "XIII", 1/3, count, 13)
+    (state, p) = apply_mqpm_error(state, 4, p, "IXII", 1/3, count, 14)
+    (state, p) = apply_mqpm_error(state, 4, p, "IIXI", 1/3, count, 15)
+    (state, p) = apply_mqpm_error(state, 4, p, "IIIX", 1/3, count, 16)
+    (state, p) = apply_mqpm_error(state, 4, p, "XXII", 5 + 2/3, count, 17)
+    
     
 
-
-    (op,p) = faulty_mqpm(n, "X"*n, 0, p, 3*n-4, count, 15)
+    (op,p) = faulty_mqpm(n, "Z"*n, 0, p, 7, count, 18)
     state = np.matmul(op, state) * np.sqrt(2)
+    (state, p) = apply_mqpm_error(state, 4, p, "ZIII", 2 + 1/3, count, 19)
+    (state, p) = apply_mqpm_error(state, 4, p, "IZII", 1/3, count, 20)
+    (state, p) = apply_mqpm_error(state, 4, p, "IIZI", 1/3, count, 21)
+    (state, p) = apply_mqpm_error(state, 4, p, "IIIZ", 2 + 1/3, count, 22)
+    (state, p) = apply_mqpm_error(state, 4, p, "ZZII", 1 + 2/3, count, 23)
 
+    (state, p) = apply_storage_errors(state, n, p, 1/3, 1/3, 1/3, count, 24)  # pyright: ignore[reportGeneralTypeIssues]
+
+
+    (op,p) = faulty_mqpm(n, "X"*n, 0, p, 7, count, 36)
+    state = np.matmul(op, state)
+    (state, p) = apply_mqpm_error(state, 4, p, "XIII", 1/3, count, 37)
+    (state, p) = apply_mqpm_error(state, 4, p, "IXII", 1/3, count, 38)
+    (state, p) = apply_mqpm_error(state, 4, p, "IIXI", 1/3, count, 39)
+    (state, p) = apply_mqpm_error(state, 4, p, "IIIX", 1/3, count, 40)
+    (state, p) = apply_mqpm_error(state, 4, p, "XXII", 5 + 2/3, count, 41)
     
-    
 
-    (op,p) = faulty_mqpm(n, "Z"*n, 0, p, 2*n-1, count, 15)
-    state = np.matmul(op, state) * np.sqrt(2)
-
-    (state, p) = apply_storage_errors(state, n, p, 1/3, 1/3, 1/3, count, 27)  # pyright: ignore[reportGeneralTypeIssues]
-
-
-    (op,p) = faulty_mqpm(n, "X"*n, 0, p, 3*n-4, count, 15)
-    state = np.matmul(op, state) * np.sqrt(2)
-    
-
-    (op,p) = faulty_mqpm(n, "Z"*n, 0, p, 2*n-1, count, 15)
-    state = np.matmul(op, state) * np.sqrt(2)
+    (op,p) = faulty_mqpm(n, "Z"*n, 0, p, 7, count, 42)
+    state = np.matmul(op, state)
+    (state, p) = apply_mqpm_error(state, 4, p, "ZIII", 2 + 1/3, count, 43)
+    (state, p) = apply_mqpm_error(state, 4, p, "IZII", 1/3, count, 44)
+    (state, p) = apply_mqpm_error(state, 4, p, "IIZI", 1/3, count, 45)
+    (state, p) = apply_mqpm_error(state, 4, p, "IIIZ", 2 + 1/3, count, 46)
+    (state, p) = apply_mqpm_error(state, 4, p, "ZZII", 1 + 2/3, count, 47)
 
 
-    (state, p) = apply_storage_errors(state, n, p, 1/3, 1/3, 1/3, count, 27)  # pyright: ignore[reportGeneralTypeIssues]
+    (state, p) = apply_storage_errors(state, n, p, 1/3, 1/3, 1/3, count, 48)  # pyright: ignore[reportGeneralTypeIssues]
 
 
     pout = np.trace(np.matmul(state, state.conjugate().T)) / 2**(n-2)
-    state = np.matmul(kron(id, zerovector, zerovector, zerovector, zerovector), state) * (np.sqrt(2) ** 4)
+    state = np.matmul(kron(*[id for _ in range(n-2)], zerovector, plusvector), state) * (np.sqrt(2) ** 2)
 
     pid = np.abs(np.trace(conjugate(kron(*[id]*(n-2), state), duplicate_bell_state(bell, n-2)))) ** 2
 
@@ -92,3 +111,25 @@ def iceberg_simulation(count, n):
                 totalperror += perror
 
     return pout, totalperror, totalpxerror, totalpyerror, totalpzerror, pid, p
+
+
+all_runs_preject = 0
+all_runs_pout = 0
+all_runs_perror = 0
+all_runs_pxerror = 0
+all_runs_pyerror = 0
+all_runs_pzerror = 0
+all_runs_pid = 0
+
+for counter in range(65):
+    pout, perror, pxerror, pyerror, pzerror, pid, p = iceberg_4_clifford_error_simulation(counter)
+
+    all_runs_preject += (1-pout) * p
+    all_runs_pout += pout * p
+    all_runs_perror += perror * p
+    all_runs_pxerror += pxerror * p
+    all_runs_pyerror += pyerror * p
+    all_runs_pzerror += pzerror * p
+    all_runs_pid += pid * p
+
+print(all_runs_preject, all_runs_perror, all_runs_pxerror, all_runs_pyerror, all_runs_pzerror, all_runs_pid, all_runs_pout)
