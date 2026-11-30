@@ -1,7 +1,7 @@
 
 from util import NoiseConfiguration
 from entanglement_boosting import (perform_distillation, CircuitWithAdditionalProperties, perform_parallel_simulation)
-from Factory import (Factory, Hardware, GateSurfaceCode)
+from Factory import (Hardware, GateSurfaceCode)
 import csv
 
 num_shots = 1000000000
@@ -21,7 +21,7 @@ def run(hardware_error, bell_error):
 
     with open(f"dump/entanglement_boosting-{hw.phys_e}-{hw.bell_e}.csv", "w") as csvfile:
         writer = csv.writer(csvfile)
-        for bell_distance in range(3,6,2):
+        for bell_distance in range(1,6,2):
             for surface_distance in range(bell_distance, 8,2):
                 for discard_rate in [0, 0.01, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5]:
                     circuits: CircuitWithAdditionalProperties = perform_distillation(
@@ -47,15 +47,18 @@ def run(hardware_error, bell_error):
                         num_valid += bucket.num_valid_samples
                         num_wrong += bucket.num_wrong_samples
 
-                    writer.writerow([f"Entanglement Boosting {bell_distance} {surface_distance} {discard_rate}", 
+                    writer.writerow([bell_distance, surface_distance, discard_rate, 
                                      (num_valid + num_wrong) / num_shots,
                                      (num_wrong / (num_valid + num_wrong)) / 3,
                                      (num_wrong / (num_valid + num_wrong)) / 3,
                                      (num_wrong / (num_valid + num_wrong)) / 3, 
-                                     surface_distance,
-                                     2 * (surface_distance**2) - 1, 
-                                     bell_distance ** 2, 
-                                     1])
+                                     num_total_samples,
+                                     num_wrong,
+                                     num_valid,
+                                     num_discarded,
+                                     num_unconditionally_discarded,
+                                     gap_threshold
+                                     ])
 
 
 def main() -> None:
