@@ -105,13 +105,13 @@ class iceberg_fast_4(Base_Factory):
     outputs = 2
     name = "iceberg_4"
     def preject(self, p, px, py, pz):
-        return  4 * px + 4 * py + 4 * pz
+        return  4 * px + 4 * py + 4 * pz + (38 + 2/3) * p
     def pxerror(self, p, px, py, pz):
-        return  4 * py * py + 8 * px * px
+        return  4 * py * py + 8 * px * px + 28 * p 
     def pyerror(self, p, px, py, pz):
-        return 4 * py * py
+        return 4 * py * py + (1 + 1/3) * p 
     def pzerror(self, p, px, py, pz):
-        return 4 * py * py + 8 * pz * pz
+        return 4 * py * py + 8 * pz * pz + 18 * p
 
 class iceberg_fast_6(Base_Factory):
     duration = 2
@@ -120,13 +120,13 @@ class iceberg_fast_6(Base_Factory):
     outputs = 4
     name = "iceberg_6"
     def preject(self, p, px, py, pz):
-        return 6 * pz + 6 * py + 6 * px
+        return 6 * pz + 6 * py + 6 * px + (61 + 2/3) * p 
     def pxerror(self, p, px, py, pz):
-        return 16 * py * py + 32 * px * px
+        return 16 * py * py + 32 * px * px + (69 + 1/3) * p 
     def pyerror(self, p, px, py, pz):
-        return 16 * py * py
+        return 16 * py * py + (2 + 2/3) * p 
     def pzerror(self, p, px, py, pz):
-        return 16 * py * py + 32 * pz * pz
+        return 16 * py * py + 32 * pz * pz + (45 + 2/3) * p
 
 class iceberg_fast_8(Base_Factory):
     duration = 2
