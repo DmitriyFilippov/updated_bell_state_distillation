@@ -107,4 +107,5 @@ class Factory_Schedule:
 
         self.perror = pxerror + pzerror + pyerror
         self.minperror = min(pxerror, pyerror, pzerror)
+        self.total_spacetime = factory_spacetime + storage_qubits/production_rate_per_operation
 
