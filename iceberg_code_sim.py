@@ -64,29 +64,34 @@ for error in itertools.product(["I", "X", "Y", "Z"], repeat=n):
     ys[input_error_name.count("X")][input_error_name.count("Y")][input_error_name.count("Z")] += pyerror
     zs[input_error_name.count("X")][input_error_name.count("Y")][input_error_name.count("Z")] += pzerror
 
-print(preject)
-print(total_count)
 
-for xerr in range(n+1):
-    for yerr in range(n+1):
-        for zerr in range(n+1):
-            if preject[xerr][yerr][zerr] > 1e-8:
-                print(f"Rejections given number of input errors X: {xerr}, Y: {yerr}, Z: {zerr}, Count: {preject[xerr][yerr][zerr]}")
+with open(f'dump/iceberg_{n}_sim_results.txt', 'a') as output:
 
-for xerr in range(n+1):
-    for yerr in range(n+1):
-        for zerr in range(n+1):
-            if xs[xerr][yerr][zerr] > 1e-8:
-                print(f"X error given number of input errors X: {xerr}, Y: {yerr}, Z: {zerr}, Count: {xs[xerr][yerr][zerr]}")
+    output.write(f'{preject}\n')
+    output.write(f'{total_count}\n')
 
-for xerr in range(n+1):
-    for yerr in range(n+1):
-        for zerr in range(n+1):
-            if ys[xerr][yerr][zerr] > 1e-8:
-                print(f"Y error given number of input errors X: {xerr}, Y: {yerr}, Z: {zerr}, Count: {ys[xerr][yerr][zerr]}")
+    for xerr in range(n+1):
+        for yerr in range(n+1):
+            for zerr in range(n+1):
+                if preject[xerr][yerr][zerr] > 1e-8:
+                    output.write(f"Rejections given number of input errors X: {xerr}, Y: {yerr}, Z: {zerr}, Count: {preject[xerr][yerr][zerr]}\n")
+                    
+    for xerr in range(n+1):
+        for yerr in range(n+1):
+            for zerr in range(n+1):
+                if xs[xerr][yerr][zerr] > 1e-8:
+                    output.write(f"X error given number of input errors X: {xerr}, Y: {yerr}, Z: {zerr}, Count: {xs[xerr][yerr][zerr]}\n")
+                     
+    for xerr in range(n+1):
+        for yerr in range(n+1):
+            for zerr in range(n+1):
+                if ys[xerr][yerr][zerr] > 1e-8:
+                    output.write(f"Y error given number of input errors X: {xerr}, Y: {yerr}, Z: {zerr}, Count: {ys[xerr][yerr][zerr]}\n")
+                                        
 
-for xerr in range(n+1):
-    for yerr in range(n+1):
-        for zerr in range(n+1):
-            if zs[xerr][yerr][zerr] > 1e-8:
-                print(f"Z error given number of input errors X: {xerr}, Y: {yerr}, Z: {zerr}, Count: {zs[xerr][yerr][zerr]}")
+    for xerr in range(n+1):
+        for yerr in range(n+1):
+            for zerr in range(n+1):
+                if zs[xerr][yerr][zerr] > 1e-8:
+                    output.write(f"Z error given number of input errors X: {xerr}, Y: {yerr}, Z: {zerr}, Count: {zs[xerr][yerr][zerr]}\n")
+                          
