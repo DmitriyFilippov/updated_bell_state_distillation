@@ -93,7 +93,8 @@ class Hardware:
 
 class Factory_Schedule:
     def __init__(self, name, pxerror: mpmath.mpf, pyerror: mpmath.mpf, pzerror: mpmath.mpf, output_distance,
-                  production_rate_per_operation, storage_qubits, max_factory_qubits, factory_spacetime, outputs):
+                  production_rate_per_operation: mpmath.mpf, storage_qubits: mpmath.mpf, max_factory_qubits: mpmath.mpf, 
+                  factory_spacetime: mpmath.mpf, outputs):
         self.name = name 
         self.pxerror = pxerror
         self.pyerror = pyerror
@@ -107,5 +108,5 @@ class Factory_Schedule:
 
         self.perror = pxerror + pzerror + pyerror
         self.minperror = min(pxerror, pyerror, pzerror)
-        self.total_spacetime = factory_spacetime + storage_qubits/production_rate_per_operation
+        self.factory_spacetime_per_output = factory_spacetime / outputs
 

@@ -25,7 +25,7 @@ def read_entanglement_boosting(filename:str, hw: Hardware) -> list[Factory_Sched
                     pzerror=pzerror,
                     output_distance= int(name[24]),
                     production_rate_per_operation= hw.bell_rate_per_op * pout / inputs,
-                    storage_qubits= 0,
+                    storage_qubits= qubits,
                     max_factory_qubits=0,
                     factory_spacetime=0,
                     outputs=1
