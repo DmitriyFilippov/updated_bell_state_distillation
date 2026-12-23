@@ -52,6 +52,7 @@ total_count = [0, 0, 0, 0, 0, 0]
 
 # Modeling of input errors. 5 qubits, 3 types of errors (+ no error) = 4^5 = 1024 input errors
 for error in itertools.product(["I", "X", "Y", "Z"], repeat=n):
+    print(error)
     input_error_name = "".join(error)
     input_error_size = n - input_error_name.count("I")
     if input_error_size > 2:
