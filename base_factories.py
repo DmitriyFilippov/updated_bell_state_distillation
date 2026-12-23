@@ -21,7 +21,7 @@ def add_factory(previous_factory: Factory_Schedule, hw: Hardware, output_distanc
     duration = hw.ecc.time_steps_per_error_cycle(output_distance) * base_factory.duration
     qubits = hw.ecc.qubits_per_patch(output_distance) * base_factory.patches
     storage_qubits = hw.ecc.qubits_per_patch(input_distance) * base_factory.inputs * count
-    average_store_time = (storage_qubits / 2) / previous_factory.production_rate_per_operation
+    average_store_time = (base_factory.inputs / 2) / previous_factory.production_rate_per_operation
     storage_error = hw.ecc.get_idling_errors(input_distance, hw.phys_e, average_store_time) / 3
     px = previous_factory.pxerror + storage_error
     py = previous_factory.pyerror + storage_error
@@ -37,6 +37,7 @@ def add_factory(previous_factory: Factory_Schedule, hw: Hardware, output_distanc
 
     production_rate = (previous_factory.production_rate_per_operation / base_factory.inputs) * base_factory.outputs * pout
     spacetime = duration * qubits * count / pout
+    
 
     factory = Factory_Schedule(
         name= previous_factory.name + f" -> {base_factory.name} {input_distance} {output_distance}",
@@ -45,7 +46,7 @@ def add_factory(previous_factory: Factory_Schedule, hw: Hardware, output_distanc
         pzerror=pzerror,
         output_distance=output_distance,
         production_rate_per_operation=production_rate,
-        storage_qubits=storage_qubits,
+        storage_qubits=previous_factory.storage_qubits + storage_qubits,
         max_factory_qubits=max(previous_factory.max_factory_qubits, qubits),
         factory_spacetime=previous_factory.factory_spacetime * base_factory.inputs + spacetime,
         outputs=count*base_factory.outputs
@@ -143,4 +144,4 @@ class iceberg_fast_8(Base_Factory):
     def pzerror(self, p, px, py, pz):
         return 
 
-base_factories = [zrep(), xrep(), perfect_fast()]
+base_factories = [zrep(), xrep(), perfect_fast(), iceberg_fast_4(), iceberg_fast_6()]

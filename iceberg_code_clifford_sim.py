@@ -274,71 +274,74 @@ def iceberg_8_clifford_error_simulation(count):
     return pout, totalperror, totalpxerror, totalpyerror, totalpzerror, pid, p
 
 
-print("Iceberg length 4")
-all_runs_preject = 0
-all_runs_pout = 0
-all_runs_perror = 0
-all_runs_pxerror = 0
-all_runs_pyerror = 0
-all_runs_pzerror = 0
-all_runs_pid = 0
-
-for counter in range(65):
-    pout, perror, pxerror, pyerror, pzerror, pid, p = iceberg_4_clifford_error_simulation(counter)
-
-    all_runs_preject += (1-pout) * p
-    all_runs_pout += pout * p
-    all_runs_perror += perror * p
-    all_runs_pxerror += pxerror * p
-    all_runs_pyerror += pyerror * p
-    all_runs_pzerror += pzerror * p
-    all_runs_pid += pid * p
-
-print(all_runs_preject, all_runs_perror, all_runs_pxerror, all_runs_pyerror, all_runs_pzerror, all_runs_pid, all_runs_pout)
+with open(f'dump/iceberg_clifford_sim_results.txt', 'a') as output:
 
 
+    output.write("Iceberg length 4")
+    all_runs_preject = 0
+    all_runs_pout = 0
+    all_runs_perror = 0
+    all_runs_pxerror = 0
+    all_runs_pyerror = 0
+    all_runs_pzerror = 0
+    all_runs_pid = 0
 
-print("Iceberg length 6")
-all_runs_preject = 0
-all_runs_pout = 0
-all_runs_perror = 0
-all_runs_pxerror = 0
-all_runs_pyerror = 0
-all_runs_pzerror = 0
-all_runs_pid = 0
+    for counter in range(65):
+        pout, perror, pxerror, pyerror, pzerror, pid, p = iceberg_4_clifford_error_simulation(counter)
 
-for counter in range(95):
-    pout, perror, pxerror, pyerror, pzerror, pid, p = iceberg_6_clifford_error_simulation(counter)
+        all_runs_preject += (1-pout) * p
+        all_runs_pout += pout * p
+        all_runs_perror += perror * p
+        all_runs_pxerror += pxerror * p
+        all_runs_pyerror += pyerror * p
+        all_runs_pzerror += pzerror * p
+        all_runs_pid += pid * p
 
-    all_runs_preject += (1-pout) * p
-    all_runs_pout += pout * p
-    all_runs_perror += perror * p
-    all_runs_pxerror += pxerror * p
-    all_runs_pyerror += pyerror * p
-    all_runs_pzerror += pzerror * p
-    all_runs_pid += pid * p
-
-print(all_runs_preject, all_runs_perror, all_runs_pxerror, all_runs_pyerror, all_runs_pzerror, all_runs_pid, all_runs_pout)
+    output.write(f"{all_runs_preject}, {all_runs_perror}, {all_runs_pxerror}, {all_runs_pyerror}, {all_runs_pzerror}, {all_runs_pid}, {all_runs_pout}")
 
 
-print("Iceberg length 8")
-all_runs_preject = 0
-all_runs_pout = 0
-all_runs_perror = 0
-all_runs_pxerror = 0
-all_runs_pyerror = 0
-all_runs_pzerror = 0
-all_runs_pid = 0
 
-for counter in range(127):
-    pout, perror, pxerror, pyerror, pzerror, pid, p = iceberg_8_clifford_error_simulation(counter)
+    output.write("Iceberg length 6")
+    all_runs_preject = 0
+    all_runs_pout = 0
+    all_runs_perror = 0
+    all_runs_pxerror = 0
+    all_runs_pyerror = 0
+    all_runs_pzerror = 0
+    all_runs_pid = 0
 
-    all_runs_preject += (1-pout) * p
-    all_runs_pout += pout * p
-    all_runs_perror += perror * p
-    all_runs_pxerror += pxerror * p
-    all_runs_pyerror += pyerror * p
-    all_runs_pzerror += pzerror * p
-    all_runs_pid += pid * p
+    for counter in range(95):
+        pout, perror, pxerror, pyerror, pzerror, pid, p = iceberg_6_clifford_error_simulation(counter)
 
-print(all_runs_preject, all_runs_perror, all_runs_pxerror, all_runs_pyerror, all_runs_pzerror, all_runs_pid, all_runs_pout)
+        all_runs_preject += (1-pout) * p
+        all_runs_pout += pout * p
+        all_runs_perror += perror * p
+        all_runs_pxerror += pxerror * p
+        all_runs_pyerror += pyerror * p
+        all_runs_pzerror += pzerror * p
+        all_runs_pid += pid * p
+
+    output.write(f"{all_runs_preject}, {all_runs_perror}, {all_runs_pxerror}, {all_runs_pyerror}, {all_runs_pzerror}, {all_runs_pid}, {all_runs_pout}")
+
+
+    output.write("Iceberg length 8")
+    all_runs_preject = 0
+    all_runs_pout = 0
+    all_runs_perror = 0
+    all_runs_pxerror = 0
+    all_runs_pyerror = 0
+    all_runs_pzerror = 0
+    all_runs_pid = 0
+
+    for counter in range(127):
+        pout, perror, pxerror, pyerror, pzerror, pid, p = iceberg_8_clifford_error_simulation(counter)
+
+        all_runs_preject += (1-pout) * p
+        all_runs_pout += pout * p
+        all_runs_perror += perror * p
+        all_runs_pxerror += pxerror * p
+        all_runs_pyerror += pyerror * p
+        all_runs_pzerror += pzerror * p
+        all_runs_pid += pid * p
+
+    output.write(f"{all_runs_preject}, {all_runs_perror}, {all_runs_pxerror}, {all_runs_pyerror}, {all_runs_pzerror}, {all_runs_pid}, {all_runs_pout}")
