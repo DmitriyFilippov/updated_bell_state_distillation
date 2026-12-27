@@ -23,18 +23,18 @@ def run(hardware_error, bell_error):
         writer = csv.writer(csvfile)
         for bell_distance in range(1,6,2):
             for surface_distance in range(bell_distance, 8,2):
+                circuits: CircuitWithAdditionalProperties = perform_distillation(
+                    bell_distance, surface_distance, noise_conf, hw.bell_e, True)
+                results = perform_parallel_simulation(
+                    circuits, num_shots, parallelism, 2 ** 20, False)
+                num_unconditionally_discarded = results.num_discarded_samples
+                num_total_samples = len(results)
+                num_valid = 0
+                num_wrong = 0
+                num_discarded = num_unconditionally_discarded
+                discarding = True
+                gap_threshold = results.max_gap()
                 for discard_rate in [0, 0.01, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5]:
-                    circuits: CircuitWithAdditionalProperties = perform_distillation(
-                        bell_distance, surface_distance, noise_conf, hw.bell_e, True)
-                    results = perform_parallel_simulation(
-                        circuits, num_shots, parallelism, 2 ** 20, False)
-                    num_unconditionally_discarded = results.num_discarded_samples
-                    num_total_samples = len(results)
-                    num_valid = 0
-                    num_wrong = 0
-                    num_discarded = num_unconditionally_discarded
-                    discarding = True
-                    gap_threshold = results.max_gap()
                     for (gap, bucket) in enumerate(results.buckets):
                         if discarding and len(bucket) + num_discarded <= num_total_samples * discard_rate:
                             num_discarded += len(bucket)
